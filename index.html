@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Q4 Drill 1</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #0066ff5d;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        #result {
+            font-size: 22px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <h1 style="font-family: 'Courier New', Courier, monospace;">Electricity Consumption Classifier</h1>
+    <p style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">Enter your electricity usage (kWh)</p>
+
+    <!-- INPUT -->
+    <input type="number" id="kwh" class="form-control mb-2" placeholder="Enter kWh">
+
+    <!-- BUTTON -->
+    <button class="btn btn-danger" onclick="classify()">Check Usage</button>
+
+    <!-- RESULT -->
+    <div id="result" class="mt-3"></div>
+</div>
+
+<script>
+function classify() {
+    // Get input
+    let kwh = parseFloat(document.getElementById("kwh").value);
+
+    let category = "";
+    let description = "";
+    let bgColor = "";
+
+    // Validation (optional but good for points)
+    if (isNaN(kwh) || kwh < 0) {
+        let result = document.getElementById("result");
+        result.innerHTML = "X Please enter a valid number";
+        result.style.backgroundColor = "gray";
+        result.style.color = "white";
+        return;
+    }
+
+    // Conditions
+    if (kwh <= 100) {
+        category = "Lifeline Consumer";
+        description = "Discounted electricity rates";
+        bgColor = "green";
+    } else if (kwh <= 200) {
+        category = "Low Consumption";
+        description = "Normal residential rate";
+        bgColor = "blue";
+    } else if (kwh <= 300) {
+        category = "Average Consumption";
+        description = "Typical electricity usage";
+        bgColor = "orange";
+    } else if (kwh <= 500) {
+        category = "High Consumption";
+        description = "Higher electricity usage";
+        bgColor = "red";
+    } else {
+        category = "Very High Consumption";
+        description = "Heavy electricity users";
+        bgColor = "yellow";
+    }
+
+    let result = document.getElementById("result");
+
+    // Output
+    result.innerHTML =
+        "Category: " + category + "<br>" +
+        "Description: " + description;
+
+    // Apply colors
+    result.style.backgroundColor = bgColor;
+    result.style.color = "white";
+}
+</script>
+
+</body>
+</html>
